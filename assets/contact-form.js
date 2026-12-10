@@ -7,10 +7,11 @@ export function initContactForm(form, status, success, options = {}) {
   const button = form.querySelector('button[type="submit"]');
   const idleText = button.textContent;
   let pending = false;
+  let completed = false;
 
   const submit = async event => {
     event.preventDefault();
-    if (pending || !form.reportValidity()) return;
+    if (pending || completed || !form.reportValidity()) return;
     const data = makeData(form);
     if (data.get('_gotcha')) return;
     pending = true;
@@ -30,6 +31,7 @@ export function initContactForm(form, status, success, options = {}) {
         error.status = response.status;
         throw error;
       }
+      completed = true;
       status.textContent = '';
       status.dataset.state = 'success';
       form.hidden = true;

@@ -51,9 +51,17 @@ Official references:
 - https://developers.google.com/maps/documentation/places/web-service/usage-and-billing
 - https://docs.netlify.com/build/functions/api/
 
+## Meta Pixel and campaign measurement
+
+The shared `assets/meta-pixel.js` initializes pixel **2438338576696095** once per page with automatic configuration disabled. It sends `PageView` for each document load and `Contact` for phone-link clicks. A phone-link click does not confirm that a call connected. `Lead` is sent only after Formspree accepts a callback request, alongside the existing Google Analytics event; validation errors, failed requests, and repeated submissions do not count as accepted leads. These explicit events do not include callback-form values. Account-level Automatic Advanced Matching settings must be checked separately in Meta Events Manager.
+
+Use campaign-only labels such as `https://aboveallpcnj.com/request-a-call?src=fb_mouse_dec26`. `assets/lead-measurement.js` retains `src` in session storage through home-to-callback navigation and adds it as hidden `source`; the visitor's `leadSource` answer remains separate. A new explicit `src` replaces the previous label for the tab; an explicit empty `src` clears it. Only `src` is captured, with a 120-character limit. Do not place customer details in ad URL parameters.
+
+Meta is skipped when Global Privacy Control is enabled. There is no no-JavaScript tracking-image fallback, so it cannot bypass that check. Ad blockers or browser privacy controls can prevent measurement without affecting the form. Use Meta Events Manager Test Events to confirm receipt for the owner's pixel; local automated tests mock both Formspree and tracking and never send real leads.
+
 ## Verification
 
-Run `npm test` for mocked submission, retry, timeout and Google integration checks. Run `npm run build` to prepare `dist` and validate public file references.
+Run `npm test` for mocked submission, retry, timeout, campaign attribution, Meta events and Google integration checks. Run `npm run build` to prepare `dist` and validate public file references.
 
 ## Images
 
